@@ -104,8 +104,9 @@ async fn set_steamvr_autostart(
 }
 
 fn main() {
-    tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|app, _, _| {
+    let mut builder = tauri::Builder::default();
+    if !cfg!(debug_assertions) {
+        builder = builder.plugin(tauri_plugin_single_instance::init(|app, _, _| {
             if let Some(window) = app.get_webview_window("main") {
                 window
                     .unminimize()
@@ -113,7 +114,10 @@ fn main() {
                     .and_then(|()| window.set_focus())
                     .unwrap_or_else(|err| log::error!("Error focusing the window: {err}"));
             }
-        }))
+        }));
+    }
+
+    builder
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_opener::init())
@@ -127,9 +131,7 @@ fn main() {
                 .build(),
         )
         .setup(|app| {
-            if !cfg!(debug_assertions) {
-                steamvr::sync_registered_path(app.handle());
-            }
+            steamvr::sync_registered_path(app.handle());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
