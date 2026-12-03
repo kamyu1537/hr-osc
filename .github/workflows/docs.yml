@@ -4,8 +4,6 @@ on:
   push:
     branches: [dev]
     paths: ['website/**', '.github/workflows/docs.yml']
-  pull_request:
-    paths: ['website/**', '.github/workflows/docs.yml']
   workflow_dispatch:
 
 permissions:
@@ -34,12 +32,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
       - uses: actions/upload-pages-artifact@v5
-        if: github.event_name != 'pull_request'
         with:
           path: website/build
 
   deploy:
-    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
