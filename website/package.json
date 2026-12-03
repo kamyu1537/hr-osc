@@ -1,7 +1,7 @@
 {
   "name": "hr-osc-docs",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN ../LICENSE",
   "version": "0.0.0",
   "scripts": {
     "start": "docusaurus start",
