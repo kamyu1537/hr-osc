@@ -8,6 +8,7 @@ import { Language, LanguageSetting, Strings, useStrings } from '../lib/i18n';
 import { getAddr } from '../lib/osc';
 import { getPulsoidToken, setPulsoidToken } from '../lib/pulsoid';
 import { useConfig } from '../lib/states';
+import { getSteamVrAutostart, setSteamVrAutostart, SteamVrAutostartState } from '../lib/steamvr';
 import usePulsoidLogin from '../hooks/usePulsoidLogin';
 import useSourceAction from '../hooks/useSourceAction';
 import { cn } from '../lib/utils';
@@ -392,39 +393,92 @@ const languageLabels: Record<Language, string> = {
   'zh-TW': '繁體中文',
 };
 
+const SteamVrAutostartField = () => {
+  const t = useStrings();
+  const [state, setState] = useState<SteamVrAutostartState>();
+  const [pending, setPending] = useState<boolean>();
+  const [saveFailed, setSaveFailed] = useState(false);
+
+  useEffect(() => {
+    getSteamVrAutostart().then(setState, console.error);
+  }, []);
+
+  if (state === undefined || state === 'unsupported') return null;
+
+  const available = state !== 'unavailable';
+
+  const handleChange = (enabled: boolean) => {
+    setPending(enabled);
+    setSaveFailed(false);
+    setSteamVrAutostart(enabled)
+      .then(setState, (err) => {
+        console.error(err);
+        setSaveFailed(true);
+      })
+      .finally(() => setPending(undefined));
+  };
+
+  return (
+    <div className="field">
+      <label htmlFor="steamvr_autostart" className="field-label">
+        {t.settings.steamVrAutostart}
+      </label>
+      <div className="flex h-6 items-center">
+        <input
+          id="steamvr_autostart"
+          type="checkbox"
+          className="size-3.5 accent-neutral-200"
+          checked={pending ?? state === 'enabled'}
+          disabled={!available || pending !== undefined}
+          aria-invalid={saveFailed}
+          aria-describedby={saveFailed ? 'steamvr_autostart-error steamvr_autostart-hint' : 'steamvr_autostart-hint'}
+          onChange={(e) => handleChange(e.target.checked)}
+        />
+      </div>
+      {saveFailed && <SaveError id="steamvr_autostart-error" />}
+      <p id="steamvr_autostart-hint" className="col-start-2 mt-1 text-[10px] leading-[13px] text-neutral-400">
+        {available ? t.settings.steamVrAutostartHint : t.settings.steamVrNotFound}
+      </p>
+    </div>
+  );
+};
+
 const GeneralPanel = () => {
   const t = useStrings();
   const language = useConfig((state) => state.config?.language ?? defaultConfig.language);
   const [saveFailed, trackSave] = useSaveFailure();
 
   return (
-    <div className="field">
-      <label htmlFor="language" className="field-label">
-        {t.settings.language}
-      </label>
-      <div className="relative">
-        <select
-          id="language"
-          className="input"
-          value={language}
-          aria-invalid={saveFailed}
-          aria-describedby={saveFailed ? 'language-error' : undefined}
-          onChange={(e) => trackSave(saveConfig({ ...latestConfig(), language: e.target.value as LanguageSetting }))}
-        >
-          <option value="auto">{t.settings.auto}</option>
-          {Object.entries(languageLabels).map(([value, label]) => (
-            <option key={value} value={value} lang={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-        <ChevronDownIcon
-          className="pointer-events-none absolute top-1/2 right-1.5 size-3.5 -translate-y-1/2 text-neutral-400"
-          aria-hidden="true"
-        />
+    <>
+      <div className="field">
+        <label htmlFor="language" className="field-label">
+          {t.settings.language}
+        </label>
+        <div className="relative">
+          <select
+            id="language"
+            className="input"
+            value={language}
+            aria-invalid={saveFailed}
+            aria-describedby={saveFailed ? 'language-error' : undefined}
+            onChange={(e) => trackSave(saveConfig({ ...latestConfig(), language: e.target.value as LanguageSetting }))}
+          >
+            <option value="auto">{t.settings.auto}</option>
+            {Object.entries(languageLabels).map(([value, label]) => (
+              <option key={value} value={value} lang={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <ChevronDownIcon
+            className="pointer-events-none absolute top-1/2 right-1.5 size-3.5 -translate-y-1/2 text-neutral-400"
+            aria-hidden="true"
+          />
+        </div>
+        {saveFailed && <SaveError id="language-error" />}
       </div>
-      {saveFailed && <SaveError id="language-error" />}
-    </div>
+      <SteamVrAutostartField />
+    </>
   );
 };
 
