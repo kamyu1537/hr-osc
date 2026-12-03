@@ -70,7 +70,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: pnpm tauri build --no-bundle
-      - run: gh release create "$env:VERSION" target/release/hr-osc.exe --target "$env:GITHUB_SHA" --title "$env:VERSION" --generate-notes
+      - run: Copy-Item LICENSE target/release/LICENSE.txt
+      - run: gh release create "$env:VERSION" target/release/hr-osc.exe target/release/LICENSE.txt --target "$env:GITHUB_SHA" --title "$env:VERSION" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.version.outputs.version }}
