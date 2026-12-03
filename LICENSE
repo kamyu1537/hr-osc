@@ -1,94 +1,94 @@
-hr-osc 사용 허락 계약
+hr-osc 라이선스
 
 Copyright (c) 2022-2026 kamyu (BOOTH: https://kamyu1537.booth.pm/). All rights reserved.
 
-이 계약은 hr-osc와 그 소스 코드, 컴파일된 코드, 이미지와 그 밖의 에셋, 문서(이하 "소프트웨어")에 적용됩니다. 소프트웨어를 설치하거나 사용하면 이 계약에 동의한 것으로 봅니다.
+이 조건은 hr-osc의 소스 코드, 빌드된 프로그램, 이미지와 기타 리소스, 문서 전체에 적용됩니다. hr-osc를 설치하거나 사용하면 이 조건에 동의한 것으로 봅니다.
 
-1. 사용 허락
-소프트웨어를 받은 사람(이하 "사용자")에게, 사용자 본인이 소프트웨어를 설치하고 사용할 수 있는 비독점적이고 양도할 수 없는 권리를 무료로 허락합니다. 사용자는 본인이 쓰는 여러 컴퓨터에 소프트웨어를 설치할 수 있고, 설치와 사용, 백업에 필요한 만큼 소프트웨어를 복제할 수 있습니다.
-이 계약은 소프트웨어를 받은 경로나 대가를 냈는지와 관계없이 모든 사용자에게 똑같이 적용됩니다. 무료로 받은 사용자와 후원 옵션 등으로 대가를 낸 사용자의 권리와 의무는 같습니다.
+1. 할 수 있는 일
+hr-osc는 개인 용도로 무료로 설치해 사용할 수 있습니다. 이 권한은 본인에게만 있으며 다른 사람에게 넘길 수 없습니다. 본인이 쓰는 여러 대의 컴퓨터에 설치할 수 있고, 설치와 사용, 백업에 필요한 만큼 복제할 수 있습니다.
 
-2. 금지 사항
-사용자는 다음을 할 수 없습니다.
-- 설치와 사용, 백업에 필요한 범위를 넘어 소프트웨어를 복제하는 것
-- 소프트웨어의 전부나 일부를, 수정했든 하지 않았든, 유료든 무료든, 다른 사람에게 배포, 재배포, 판매, 재판매, 재허락, 양도, 대여, 공유하는 것
-- 소프트웨어의 코드를 복제하거나 수정해서 판매하는 것
-- 소프트웨어를 수정한 것이나 소프트웨어의 일부를 바탕으로 만든 것을 판매하거나 배포하는 것. 단독으로든 아바타, 도구, 패키지 같은 다른 상품이나 묶음 상품에 포함해서든 마찬가지입니다.
-- 소프트웨어를 다른 상품, 묶음 상품, 패키지에 넣어 배포하거나 판매하는 것
-- 소프트웨어의 저작권 표시나 이 계약을 지우거나 바꾸는 것
+hr-osc를 무료로 받았든 후원 옵션 등으로 비용을 냈든 같은 조건이 적용됩니다. 결제 여부나 받은 경로에 따라 권리나 의무가 달라지지 않습니다.
+
+2. 할 수 없는 일
+- 설치, 사용, 백업에 필요한 범위를 넘어 hr-osc를 복제할 수 없습니다.
+- 수정했든 하지 않았든, 무료든 유료든 hr-osc의 전부나 일부를 다른 사람에게 배포, 재배포, 판매, 재판매, 양도, 대여, 공유하거나 다시 사용을 허락할 수 없습니다.
+- hr-osc의 코드를 복사하거나 수정해서 판매할 수 없습니다.
+- hr-osc를 수정한 버전이나 일부를 바탕으로 만든 결과물은 단독으로든 아바타, 도구, 패키지 같은 다른 상품에 포함해서든 배포하거나 판매할 수 없습니다.
+- hr-osc를 다른 상품, 패키지, 묶음 상품에 넣어 배포하거나 판매할 수 없습니다.
+- 저작권 표시나 이 라이선스를 지우거나 바꿀 수 없습니다.
 
 3. 저작권
-소프트웨어의 저작권은 kamyu(BOOTH: https://kamyu1537.booth.pm/)에게 있습니다. 이 계약은 소프트웨어의 사용을 허락할 뿐이며, 소프트웨어를 판매하거나 저작권을 넘기지 않습니다. 이 계약에서 명시적으로 허락하지 않은 모든 권리는 kamyu에게 있습니다.
+hr-osc의 저작권은 kamyu(BOOTH: https://kamyu1537.booth.pm/)에게 있습니다. 이 라이선스는 사용만 허락할 뿐이며, hr-osc를 판매하거나 저작권을 넘기지 않습니다. 여기서 허락하지 않은 모든 권리는 kamyu에게 있습니다.
 
-4. 계약 종료
-사용자가 이 계약을 어기면 사용 허락은 즉시 끝나며, 사용자는 소프트웨어 사용을 멈추고 가지고 있는 모든 복제본을 지워야 합니다.
+4. 위반한 경우
+이 조건을 어기면 hr-osc를 사용할 수 있는 권한은 즉시 끝납니다. 이 경우 사용을 멈추고 가지고 있는 모든 복제본을 삭제해야 합니다.
 
 5. 보증 없음
-소프트웨어는 있는 그대로 제공됩니다. 법이 허용하는 범위에서, 상품성, 특정 목적에의 적합성, 권리 비침해를 포함한 어떤 보증도 하지 않습니다.
+hr-osc는 있는 그대로 제공됩니다. 법이 허용하는 범위에서 어떠한 보증도 하지 않습니다.
 
 6. 언어
-이 계약은 한국어, 영어, 일본어로 쓰였습니다. 세 본문의 뜻이 다르면 한국어 본문을 따릅니다.
+이 라이선스는 한국어, 영어, 일본어로 작성되었습니다. 세 본문의 뜻이 다르면 한국어 본문을 따릅니다.
 
 
-hr-osc End User License Agreement
+hr-osc License
 
 Copyright (c) 2022-2026 kamyu (BOOTH: https://kamyu1537.booth.pm/). All rights reserved.
 
-This agreement applies to hr-osc, including its source code, compiled code, images and other assets, and its documentation (the "Software"). By installing or using the Software, you agree to this agreement.
+These terms cover hr-osc, including its source code, compiled files, images, other assets, and documentation. By installing or using hr-osc, you agree to these terms.
 
-1. License
-Anyone who obtains the Software (the "User") is granted, free of charge, a non-exclusive, non-transferable right to install and use the Software personally. The User may install the Software on any number of computers that the User uses, and may copy the Software as far as installation, use and backup require.
-This agreement applies equally to every User, however the User obtained the Software and whether or not the User paid for it. A User who obtained the Software for free and a User who paid, for example through a support option, have the same rights and obligations.
+1. What you can do
+You can install and use hr-osc for free for your own personal use. This permission is personal to you and cannot be transferred to anyone else. You can install hr-osc on any of your own computers, and you can make copies as needed to install, use, and back it up.
 
-2. Restrictions
-The User must not:
-- copy the Software beyond what installation, use and backup require;
-- distribute, redistribute, sell, resell, sublicense, transfer, rent or share all or part of the Software, modified or not, for a fee or free of charge, with anyone else;
-- copy or modify the code of the Software in order to sell it;
-- sell or distribute a modified version of the Software, or anything made from any part of the Software, whether on its own or included in another product or bundle such as an avatar, a tool or a package;
-- include the Software in another product, bundle or package for distribution or sale;
-- remove or alter the copyright notice of the Software or this agreement.
+The same terms apply to everyone, whether you got hr-osc for free or paid through a support option. Paying does not change your rights or obligations.
+
+2. What you cannot do
+- Do not copy hr-osc beyond what you need to install, use, and back it up.
+- Do not distribute, redistribute, sell, resell, transfer, sublicense, lend, or share any part of hr-osc with anyone else, whether original or modified, free or paid.
+- Do not copy or modify the code of hr-osc to sell it.
+- Do not sell or distribute modified versions of hr-osc, or anything built from part of it, whether on its own or bundled into another product such as an avatar, tool, or package.
+- Do not include hr-osc in another product or package for sale or distribution.
+- Do not remove or change the copyright notice or this license.
 
 3. Copyright
-The copyright in the Software belongs to kamyu (BOOTH: https://kamyu1537.booth.pm/). This agreement only licenses the use of the Software; it does not sell the Software or transfer its copyright. All rights not expressly granted in this agreement are reserved by kamyu.
+kamyu (BOOTH: https://kamyu1537.booth.pm/) owns the copyright to hr-osc. These terms only give you permission to use hr-osc. They do not sell it or transfer its copyright. All rights not granted here stay with kamyu.
 
-4. Termination
-If the User breaches this agreement, the license ends immediately, and the User must stop using the Software and delete every copy of it.
+4. If you break these terms
+If you break these terms, your permission to use hr-osc ends immediately. You must stop using it and delete all copies you have.
 
 5. No warranty
-The Software is provided "as is". To the extent permitted by law, no warranty of any kind is given, including warranties of merchantability, fitness for a particular purpose and non-infringement.
+hr-osc is provided "as is". To the extent allowed by law, it comes with no warranty of any kind.
 
 6. Language
-This agreement is written in Korean, English and Japanese. If the texts differ in meaning, the Korean text prevails.
+This license is written in Korean, English, and Japanese. If the versions differ in meaning, the Korean version applies.
 
 
-hr-osc 使用許諾契約
+hr-osc ライセンス
 
 Copyright (c) 2022-2026 kamyu (BOOTH: https://kamyu1537.booth.pm/). All rights reserved.
 
-本契約は、hr-osc およびそのソースコード、コンパイル済みコード、画像その他のアセット、ドキュメント(以下「本ソフトウェア」)に適用されます。本ソフトウェアをインストールまたは使用した時点で、本契約に同意したものとみなします。
+この条件は、hr-osc のソースコード、ビルド済みファイル、画像などの素材、ドキュメントのすべてに適用されます。hr-osc をインストールまたは使用すると、この条件に同意したものとみなします。
 
-1. 使用許諾
-本ソフトウェアを入手した者(以下「ユーザー」)に対し、ユーザー本人が本ソフトウェアをインストールして使用する、非独占的かつ譲渡不能な権利を無償で許諾します。ユーザーは、本人が使用する複数のコンピューターに本ソフトウェアをインストールでき、インストール、使用およびバックアップに必要な範囲で本ソフトウェアを複製できます。
-本契約は、本ソフトウェアの入手経路や対価の支払いの有無にかかわらず、すべてのユーザーに等しく適用されます。無償で入手したユーザーと、支援オプションなどで対価を支払ったユーザーの権利と義務は同じです。
+1. できること
+hr-osc は、ご自身の個人利用に限り無料でインストールして使用できます。この利用許可はご本人のみのもので、他の人に譲ることはできません。ご自身が使う複数のコンピューターにインストールでき、インストールや利用、バックアップに必要な範囲でコピーできます。
+
+無料で入手した場合でも、支援オプションなどで料金を支払った場合でも、適用される条件は同じです。入手方法や支払いの有無によって権利や義務が変わることはありません。
 
 2. 禁止事項
-ユーザーは、次のことをしてはなりません。
-- インストール、使用およびバックアップに必要な範囲を超えて本ソフトウェアを複製すること
-- 本ソフトウェアの全部または一部を、改変の有無、有償か無償かにかかわらず、他者に配布、再配布、販売、再販売、再許諾、譲渡、貸与、共有すること
-- 本ソフトウェアのコードを複製または改変して販売すること
-- 本ソフトウェアを改変したもの、または本ソフトウェアの一部をもとに作成したものを販売または配布すること。単体であるか、アバター、ツール、パッケージなど他の商品やセット商品に含めるかを問いません。
-- 本ソフトウェアを他の商品、セット商品、パッケージに含めて配布または販売すること
-- 本ソフトウェアの著作権表示または本契約を削除または改変すること
+- インストール、利用、バックアップに必要な範囲を超えて hr-osc をコピーしないでください。
+- 改変の有無や無料・有料にかかわらず、hr-osc の全部または一部を他の人に配布、再配布、販売、再販売、譲渡、貸与、共有したり、第三者へ利用を許可したりしないでください。
+- hr-osc のコードをコピーまたは改変して販売しないでください。
+- hr-osc を改変したものや一部をもとに作ったものを、単体であっても、アバター・ツール・パッケージなど他の商品やセットに含める形であっても、配布または販売しないでください。
+- hr-osc を他の商品やセット、パッケージに含めて配布または販売しないでください。
+- 著作権表示やこのライセンスの削除や変更をしないでください。
 
 3. 著作権
-本ソフトウェアの著作権は kamyu (BOOTH: https://kamyu1537.booth.pm/) に帰属します。本契約は本ソフトウェアの使用を許諾するものであり、本ソフトウェアを販売するものでも、著作権を譲渡するものでもありません。本契約で明示的に許諾されていないすべての権利は kamyu に留保されます。
+hr-osc の著作権は kamyu (BOOTH: https://kamyu1537.booth.pm/) にあります。このライセンスは利用を許可するものであり、hr-osc を販売したり著作権を譲り渡したりするものではありません。ここに記載されていない権利はすべて kamyu にあります。
 
-4. 契約の終了
-ユーザーが本契約に違反した場合、使用許諾は直ちに終了し、ユーザーは本ソフトウェアの使用を中止して、保有するすべての複製を削除しなければなりません。
+4. 違反した場合
+この条件に違反すると、hr-osc を使う許可は直ちに終了します。使用をやめ、手元にあるコピーをすべて削除してください。
 
-5. 無保証
-本ソフトウェアは現状のまま提供されます。法令で認められる範囲において、商品性、特定目的への適合性、権利の非侵害を含む、いかなる保証も行いません。
+5. 免責事項
+hr-osc は現状のまま提供されます。法律で認められる範囲で、一切の保証は行いません。
 
 6. 言語
-本契約は韓国語、英語、日本語で作成されています。各本文の意味が異なる場合は、韓国語の本文が優先されます。
+このライセンスは韓国語、英語、日本語で書かれています。内容に違いがある場合は、韓国語版が優先されます。

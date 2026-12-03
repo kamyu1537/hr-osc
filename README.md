@@ -6,4 +6,4 @@ Sends your heart rate to VRChat avatar parameters over OSC.
 
 ## License
 
-hr-osc is free to use under the end user license agreement in [LICENSE](LICENSE). Redistributing, reselling, copying or modifying the code to sell it, and selling modified versions, on their own or bundled, are not permitted. The same terms apply whether you got hr-osc for free or through a support option.
+hr-osc is free for personal use on your own computers, including copies for backup. See [LICENSE](LICENSE) for the full terms. You cannot redistribute, resell, or transfer hr-osc, copy or modify the code to sell it, or sell or distribute modified or bundled versions. The same terms apply whether you got hr-osc for free or paid through a support option.
