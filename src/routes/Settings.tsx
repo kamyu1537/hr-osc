@@ -79,6 +79,46 @@ const SaveError = ({ id }: { id: string }) => {
   );
 };
 
+const CheckboxField = ({
+  id,
+  label,
+  checked,
+  disabled,
+  hint,
+  saveFailed,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  checked: boolean;
+  disabled?: boolean;
+  hint: string;
+  saveFailed: boolean;
+  onChange: (checked: boolean) => void;
+}) => (
+  <div className="field">
+    <label htmlFor={id} className="field-label">
+      {label}
+    </label>
+    <div className="flex h-6 items-center">
+      <input
+        id={id}
+        type="checkbox"
+        className="size-3.5 accent-neutral-200"
+        checked={checked}
+        disabled={disabled}
+        aria-invalid={saveFailed}
+        aria-describedby={saveFailed ? `${id}-error ${id}-hint` : `${id}-hint`}
+        onChange={(e) => onChange(e.target.checked)}
+      />
+    </div>
+    {saveFailed && <SaveError id={`${id}-error`} />}
+    <p id={`${id}-hint`} className="col-start-2 mt-1 text-[10px] leading-[13px] text-neutral-400">
+      {hint}
+    </p>
+  </div>
+);
+
 const TokenField = ({ tokenUrl }: { tokenUrl: string }) => {
   const t = useStrings();
   const requestReconnect = useConfig((state) => state.requestReconnect);
@@ -271,26 +311,14 @@ const SourcePanel = () => {
             parse={port}
             hint={t.settings.httpHint(`http://127.0.0.1:${httpPort}`)}
           />
-          <div className="field">
-            <label htmlFor="http_server_lan" className="field-label">
-              {t.settings.httpLan}
-            </label>
-            <div className="flex h-6 items-center">
-              <input
-                id="http_server_lan"
-                type="checkbox"
-                className="size-3.5 accent-neutral-200"
-                checked={httpLan}
-                aria-invalid={lanSaveFailed}
-                aria-describedby={lanSaveFailed ? 'http_server_lan-error http_server_lan-hint' : 'http_server_lan-hint'}
-                onChange={(e) => trackLanSave(saveConfig({ ...latestConfig(), http_server_lan: e.target.checked }))}
-              />
-            </div>
-            {lanSaveFailed && <SaveError id="http_server_lan-error" />}
-            <p id="http_server_lan-hint" className="col-start-2 mt-1 text-[10px] leading-[13px] text-neutral-400">
-              {t.settings.httpLanHint}
-            </p>
-          </div>
+          <CheckboxField
+            id="http_server_lan"
+            label={t.settings.httpLan}
+            checked={httpLan}
+            hint={t.settings.httpLanHint}
+            saveFailed={lanSaveFailed}
+            onChange={(checked) => trackLanSave(saveConfig({ ...latestConfig(), http_server_lan: checked }))}
+          />
         </>
       ) : service.kind === 'token' ? (
         <TokenField tokenUrl={service.tokenUrl} />
@@ -397,7 +425,7 @@ const SteamVrAutostartField = () => {
   const t = useStrings();
   const [state, setState] = useState<SteamVrAutostartState>();
   const [pending, setPending] = useState<boolean>();
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [saveFailed, trackSave] = useSaveFailure();
 
   useEffect(() => {
     getSteamVrAutostart().then(setState, console.error);
@@ -409,37 +437,24 @@ const SteamVrAutostartField = () => {
 
   const handleChange = (enabled: boolean) => {
     setPending(enabled);
-    setSaveFailed(false);
-    setSteamVrAutostart(enabled)
-      .then(setState, (err) => {
-        console.error(err);
-        setSaveFailed(true);
+    trackSave(
+      setSteamVrAutostart(enabled).then(setState, async (err) => {
+        await getSteamVrAutostart().then(setState, console.error);
+        throw err;
       })
-      .finally(() => setPending(undefined));
+    ).finally(() => setPending(undefined));
   };
 
   return (
-    <div className="field">
-      <label htmlFor="steamvr_autostart" className="field-label">
-        {t.settings.steamVrAutostart}
-      </label>
-      <div className="flex h-6 items-center">
-        <input
-          id="steamvr_autostart"
-          type="checkbox"
-          className="size-3.5 accent-neutral-200"
-          checked={pending ?? state === 'enabled'}
-          disabled={!available || pending !== undefined}
-          aria-invalid={saveFailed}
-          aria-describedby={saveFailed ? 'steamvr_autostart-error steamvr_autostart-hint' : 'steamvr_autostart-hint'}
-          onChange={(e) => handleChange(e.target.checked)}
-        />
-      </div>
-      {saveFailed && <SaveError id="steamvr_autostart-error" />}
-      <p id="steamvr_autostart-hint" className="col-start-2 mt-1 text-[10px] leading-[13px] text-neutral-400">
-        {available ? t.settings.steamVrAutostartHint : t.settings.steamVrNotFound}
-      </p>
-    </div>
+    <CheckboxField
+      id="steamvr_autostart"
+      label={t.settings.steamVrAutostart}
+      checked={pending ?? state === 'enabled'}
+      disabled={!available || pending !== undefined}
+      hint={available ? t.settings.steamVrAutostartHint : t.settings.steamVrNotFound}
+      saveFailed={saveFailed}
+      onChange={handleChange}
+    />
   );
 };
 
