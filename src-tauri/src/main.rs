@@ -5,12 +5,15 @@
 
 use http_server::HTTP_HEARTRATE_RECEIVER;
 use rosc::{OscMessage, OscType};
+use tauri::Manager;
 use tauri_plugin_log::{Target, TargetKind};
 
 use osc::send_osc_message;
+use steamvr::SteamVrAutostartState;
 
 mod http_server;
 mod osc;
+mod steamvr;
 
 #[tauri::command]
 async fn send_float(host: String, port: u16, path: String, value: f32) -> Result<(), String> {
@@ -85,8 +88,32 @@ async fn set_pulsoid_token(token: String) -> Result<(), String> {
         .inspect_err(|err| log::error!("Error saving Pulsoid token: {err}"))
 }
 
+#[tauri::command]
+async fn get_steamvr_autostart() -> SteamVrAutostartState {
+    steamvr::get_state().await
+}
+
+#[tauri::command]
+async fn set_steamvr_autostart(
+    app: tauri::AppHandle,
+    enabled: bool,
+) -> Result<SteamVrAutostartState, String> {
+    steamvr::set_enabled(&app, enabled)
+        .await
+        .inspect_err(|err| log::error!("Error saving SteamVR autostart: {err}"))
+}
+
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_single_instance::init(|app, _, _| {
+            if let Some(window) = app.get_webview_window("main") {
+                window
+                    .unminimize()
+                    .and_then(|()| window.show())
+                    .and_then(|()| window.set_focus())
+                    .unwrap_or_else(|err| log::error!("Error focusing the window: {err}"));
+            }
+        }))
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_opener::init())
@@ -99,6 +126,12 @@ fn main() {
                 ])
                 .build(),
         )
+        .setup(|app| {
+            if !cfg!(debug_assertions) {
+                steamvr::sync_registered_path(app.handle());
+            }
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             send_float,
             send_bool,
@@ -108,6 +141,8 @@ fn main() {
             get_http_update_time,
             get_pulsoid_token,
             set_pulsoid_token,
+            get_steamvr_autostart,
+            set_steamvr_autostart,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
