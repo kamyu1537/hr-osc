@@ -26,10 +26,7 @@ Copyright (c) 2022-2026 kamyu (BOOTH: https://kamyu1537.booth.pm/). All rights r
 5. 보증 없음
 소프트웨어는 있는 그대로 제공됩니다. 법이 허용하는 범위에서, 상품성, 특정 목적에의 적합성, 권리 비침해를 포함한 어떤 보증도 하지 않습니다.
 
-6. MIT 라이선스로 배포된 버전
-hr-osc 0.4.1 이하 버전과 이 계약이 적용되기 전에 공개된 소스 코드는 MIT 라이선스로 배포되었습니다. 그 복제본 가운데 이미 MIT 라이선스로 받은 것에는 계속 MIT 라이선스가 적용됩니다. 이 계약이 적용된 뒤로는 어떤 버전도 MIT 라이선스로 배포하지 않으며, 이 계약이 적용된 버전과 소스 코드에는 이 계약만 적용됩니다.
-
-7. 언어
+6. 언어
 이 계약은 한국어, 영어, 일본어로 쓰였습니다. 세 본문의 뜻이 다르면 한국어 본문을 따릅니다.
 
 
@@ -61,10 +58,7 @@ If the User breaches this agreement, the license ends immediately, and the User 
 5. No warranty
 The Software is provided "as is". To the extent permitted by law, no warranty of any kind is given, including warranties of merchantability, fitness for a particular purpose and non-infringement.
 
-6. Versions released under the MIT License
-hr-osc 0.4.1 and earlier, and the source code published before this agreement took effect, were released under the MIT License. Copies of them that were already received under the MIT License remain under the MIT License. Since this agreement took effect, no version is distributed under the MIT License, and the versions and source code covered by this agreement are licensed only under this agreement.
-
-7. Language
+6. Language
 This agreement is written in Korean, English and Japanese. If the texts differ in meaning, the Korean text prevails.
 
 
@@ -96,8 +90,5 @@ Copyright (c) 2022-2026 kamyu (BOOTH: https://kamyu1537.booth.pm/). All rights r
 5. 無保証
 本ソフトウェアは現状のまま提供されます。法令で認められる範囲において、商品性、特定目的への適合性、権利の非侵害を含む、いかなる保証も行いません。
 
-6. MIT ライセンスで配布されたバージョン
-hr-osc 0.4.1 以前のバージョン、および本契約の適用前に公開されたソースコードは、MIT ライセンスで配布されました。それらの複製物のうち、すでに MIT ライセンスで受け取られたものには、引き続き MIT ライセンスが適用されます。本契約の適用後は、いかなるバージョンも MIT ライセンスで配布しません。本契約が適用されるバージョンとソースコードには、本契約のみが適用されます。
-
-7. 言語
+6. 言語
 本契約は韓国語、英語、日本語で作成されています。各本文の意味が異なる場合は、韓国語の本文が優先されます。
