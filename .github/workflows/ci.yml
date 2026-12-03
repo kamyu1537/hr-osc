@@ -30,6 +30,14 @@ jobs:
         working-directory: src-tauri
       - run: cargo test
         working-directory: src-tauri
+      - if: github.event_name == 'pull_request'
+        run: pnpm tauri build --no-bundle
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: hr-osc-windows
+          path: target/release/hr-osc.exe
+          if-no-files-found: error
 
   version:
     if: github.event_name == 'push'
