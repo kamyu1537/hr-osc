@@ -69,7 +69,10 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: pnpm tauri build --no-bundle
       - run: Copy-Item LICENSE target/release/LICENSE.txt
-      - run: gh release create "$env:VERSION" target/release/hr-osc.exe target/release/LICENSE.txt --target "$env:GITHUB_SHA" --title "$env:VERSION" --generate-notes
+      - run: |
+          $previous = gh release view --repo "$env:GITHUB_REPOSITORY" --json tagName -q .tagName
+          $notes = "**Full Changelog**: https://github.com/$env:GITHUB_REPOSITORY/compare/${previous}...$env:VERSION"
+          gh release create "$env:VERSION" target/release/hr-osc.exe target/release/LICENSE.txt --target "$env:GITHUB_SHA" --title "$env:VERSION" --notes "$notes"
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.version.outputs.version }}
