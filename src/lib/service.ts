@@ -1,7 +1,7 @@
 import { IConfig } from './config';
 import { Strings } from './i18n';
 import { sendOscBool, sendOscFloat } from './osc';
-import { useConfig } from './states';
+import { useAvatarMax, useConfig } from './states';
 
 export type Failure = keyof Strings['failures'] | '';
 
@@ -42,6 +42,7 @@ export const connected = (onConnected?: () => void) => {
 };
 
 export const disconnected = (onDisconnect?: () => void) => {
+  lastHeartRate = null;
   onDisconnect?.();
   clearTimeout(timeout);
   sendConnected(false);
@@ -52,7 +53,15 @@ export const getTimeoutSeconds = () => currentConfig().connected_timeout * 1000;
 export const heartRatePercent = (heartRate: number, maxHeartRate: number) =>
   maxHeartRate > 0 ? Math.min(1, Math.max(0, heartRate / maxHeartRate)) : 0;
 
+let lastHeartRate: number | null = null;
+
+export function refreshHeartRate() {
+  if (lastHeartRate !== null) sendOscHeartRate(lastHeartRate);
+}
+
 export const sendOscHeartRate = (heartRate: number) => {
   const config = currentConfig();
-  sendOscFloat(config, config.osc_path_percent, heartRatePercent(heartRate, config.max_heart_rate));
+  lastHeartRate = heartRate;
+  const max = useAvatarMax.getState() ?? config.max_heart_rate;
+  sendOscFloat(config, config.osc_path_percent, heartRatePercent(heartRate, max));
 };

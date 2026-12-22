@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { IConfig } from './config';
 
+export const useAvatarMax = create<number | null>(() => null);
+
 interface IConfigState {
   config: IConfig | null;
   setConfig: (config: IConfig) => void;

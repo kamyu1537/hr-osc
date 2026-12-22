@@ -6,7 +6,7 @@ import { IConfig, services } from '../lib/config';
 import { useStrings } from '../lib/i18n';
 import { getAddr } from '../lib/osc';
 import { Failure, heartRatePercent } from '../lib/service';
-import { useConfig } from '../lib/states';
+import { useAvatarMax, useConfig } from '../lib/states';
 import { cn } from '../lib/utils';
 
 type HomeProps = {
@@ -43,7 +43,9 @@ const Heartbeat = ({ bpm }: { bpm: number }) => {
 const Home = ({ config, connected, heartRate, failure }: HomeProps) => {
   const t = useStrings();
   const recovery = useSourceAction();
-  const percent = heartRatePercent(heartRate, config.max_heart_rate);
+  const avatarMax = useAvatarMax();
+  const max = avatarMax ?? config.max_heart_rate;
+  const percent = heartRatePercent(heartRate, max);
   const addr = getAddr(config);
   const oscFailed = useConfig((state) => state.oscFailure) === addr;
 
@@ -104,7 +106,10 @@ const Home = ({ config, connected, heartRate, failure }: HomeProps) => {
         </div>
       </div>
 
-      <div className="mt-4 mb-auto text-center text-[11px]">
+      <div className="mt-1 mb-auto text-center text-[11px]">
+        <div className="text-neutral-300">
+          {t.settings.maxHeartRate} {max} · {avatarMax === null ? t.home.maxSource.app : t.home.maxSource.avatar}
+        </div>
         {failure ? (
           <span className="text-rose-400">
             {failure === 'httpPort' ? t.failures.httpPort(config.http_server_port) : t.failures[failure]}

@@ -403,6 +403,13 @@ const ParametersPanel = () => {
         hint={t.settings.defaultValue(defaultConfig.osc_path_percent.slice(OSC_PREFIX.length))}
       />
       <ConfigField
+        name="osc_path_max"
+        label={t.settings.avatarMaxPath}
+        prefix={OSC_PREFIX}
+        parse={parameterName}
+        hint={t.settings.defaultValue(defaultConfig.osc_path_max.slice(OSC_PREFIX.length))}
+      />
+      <ConfigField
         name="max_heart_rate"
         label={t.settings.maxHeartRate}
         type="number"

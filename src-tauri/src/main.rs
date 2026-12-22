@@ -11,6 +11,7 @@ use tauri_plugin_log::{Target, TargetKind};
 use osc::send_osc_message;
 use steamvr::SteamVrAutostartState;
 
+mod avatar;
 mod http_server;
 mod osc;
 mod steamvr;
@@ -135,6 +136,7 @@ fn main() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            avatar::avatar_max,
             send_float,
             send_bool,
             start_http_server,

@@ -6,6 +6,7 @@ import Loading from './components/Loading';
 import NavBar from './components/NavBar';
 import WebSocketService from './components/WebSocketService';
 import useUpdate from './hooks/useUpdate';
+import { resetAvatarMax, watchAvatar } from './lib/avatar';
 import { configFilePath, getConfig, services } from './lib/config';
 import { useLanguage } from './lib/i18n';
 import { disconnected, Failure } from './lib/service';
@@ -21,7 +22,7 @@ const App = () => {
   const [connected, setConnected] = useState(false);
   const [heartRate, setHeartRate] = useState(0);
   const [failure, setFailure] = useState<Failure>('');
-  const { config, setConfig } = useConfig();
+  const { config, setConfig, reconnectRequest } = useConfig();
   const language = useLanguage();
 
   const load = async () => {
@@ -49,6 +50,13 @@ const App = () => {
   useEffect(() => {
     if (config && !connected) disconnected();
   }, [connected, config?.osc_client_host, config?.osc_client_port, config?.osc_path_connected]);
+
+  // A heart rate source connecting triggers a fresh query without invalidating the same avatar.
+  useEffect(() => resetAvatarMax, [config?.osc_client_host, config?.osc_client_port, config?.osc_path_max, reconnectRequest]);
+
+  useEffect(() => {
+    if (config) return watchAvatar(config);
+  }, [config?.osc_client_host, config?.osc_client_port, config?.osc_path_max, reconnectRequest, connected]);
 
   if (loadError) {
     return <ConfigError {...loadError} onRetry={load} />;
