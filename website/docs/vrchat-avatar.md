@@ -15,7 +15,13 @@ sidebar_position: 3
 
 OSC 주소는 각각 `/avatar/parameters/hr_connected`, `/avatar/parameters/hr_percent`입니다.
 
-`hr_percent`는 `심박수 ÷ 최대 심박수`입니다. 최대 심박수 기본값이 `200`이므로 100 bpm이면 `0.5`, 200 bpm 이상이면 `1.0`입니다. 최대 심박수는 [설정](./settings-reference.md)에서 바꿀 수 있습니다.
+`hr_percent`는 `심박수 ÷ 최대 심박수`입니다. 홈 화면에서 현재 적용 중인 최대 심박수와 출처를 확인할 수 있습니다.
+
+### 아바타 최대 심박수 (`hr_max`, 선택)
+
+OSC 호스트가 로컬(`127.0.0.1`, `localhost`, `::1`)이면 OSCQuery로 현재 아바타의 `/avatar/parameters/hr_max`를 주기적으로 읽습니다. 아바타별 최대 심박수를 지정하려면 Expression Parameters에 `hr_max`를 Int로 추가하고 기본값을 양의 정수로 설정하세요. hr-osc는 이 파라미터를 읽기만 합니다.
+
+예를 들어 심박수가 90 BPM이고 `hr_max`가 150이면 `hr_percent`는 `0.6`입니다. 파라미터가 없거나 값이 유효하지 않거나 응답 시간이 초과되면 [앱 설정](./settings-reference.md)의 최대 심박수로 돌아갑니다. 기본값 200에서는 `0.45`입니다. 저장된 설정은 바뀌지 않으며 원격 OSC 대상에는 항상 앱 설정을 사용합니다.
 
 `hr_connected`가 `false`로 바뀔 때는 `hr_percent`를 보내지 않습니다. 연결이 끊긴 동안에는 마지막으로 받은 값이 남아 있을 수 있으므로, 애니메이터에서 `hr_connected`를 함께 확인하세요.
 

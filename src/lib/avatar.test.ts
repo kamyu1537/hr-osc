@@ -45,6 +45,18 @@ it('switches from Salt to a legacy avatar without another BPM sample or a settin
   ]);
 });
 
+it('uses the saved max without querying local VRChat for a remote OSC destination', async () => {
+  const config = { ...defaultConfig, osc_client_host: '192.0.2.1', max_heart_rate: 180 };
+  useConfig.getState().setConfig(config);
+  stop = watchAvatar(config);
+  await vi.advanceTimersByTimeAsync(2000);
+  sendOscHeartRate(90);
+  expect(query).not.toHaveBeenCalled();
+  expect(invoke).toHaveBeenCalledWith('send_float', {
+    host: config.osc_client_host, port: 9000, path: config.osc_path_percent, value: 0.5,
+  });
+});
+
 it('expires a slow request and ignores it after recovery', async () => {
   let resolve!: (value: number) => void;
   query.mockResolvedValueOnce(150).mockReturnValueOnce(new Promise((done) => { resolve = done; }))
